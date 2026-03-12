@@ -161,7 +161,7 @@ npm run dev
 
 # Screenshots
 
-(Add screenshots here once the UI is built)
+IN PROGRESS
 
 Example sections:
 

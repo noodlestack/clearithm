@@ -42,7 +42,7 @@ export const api = {
       body: JSON.stringify({ preset }),
     }),
 
-  updateInvoice: (id: string, patch: Partial<InvoiceRecord>) =>
+  updateInvoice: (id: string, patch: Partial<InvoiceRecord> & { correctionReason?: string }) =>
     requestJson<{ invoice: InvoiceRecord }>(`/api/invoices/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },

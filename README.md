@@ -23,20 +23,17 @@ Clearithm eliminates manual AP data entry, catches invoice arithmetic discrepanc
 
 ## Architecture
 
-```
-React 19 + Tailwind v4 + Recharts (client/)
-        │
-        ▼
-Express 5 REST API + Audit Engine (server/)
-  ├── @google/genai Interactions API (gemini-4-hydrogen / gemini-4-neon)
-  ├── Genkit Typed Flows (extractInvoiceFlow, auditInvoiceRiskFlow, approvalPolicyRouterFlow)
-  ├── Deterministic Auditor (math, duplicate, prompt-injection & policy router)
-  ├── PDF Service (pdf-parse extraction + pdf-lib generator)
-  └── Atomic JSON Repository (server/data/clearithm-db.json)
+```mermaid
+flowchart TD
+    UI["React 19 + Tailwind v4 + Recharts (client/)"]
+    API["Express 5 Tenant-Scoped API (server/)"]
+    EXT["Gemini 4 Interactions / Deterministic Extractor"]
+    AUD["Integer Minor-Unit Auditor + Multi-Axis Confidence Router"]
+    SIDE["Python ADK + LangExtract Sidecar (ai-agents/)"]
 
-Optional Python Sidecar (ai-agents/)
-  ├── Google ADK Multi-Tool AP Orchestrator (google-adk)
-  └── LangExtract Source-Span Grounded Extractor (langextract)
+    UI --> API
+    API --> EXT --> AUD
+    API --> SIDE
 ```
 
 ---
@@ -103,17 +100,19 @@ uv run adk web src
 
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `/api/health` | `GET` | Service status, active Gemini model, and registered Genkit flows |
-| `/api/invoices` | `GET` | Filterable invoice ledger (`status`, `riskLevel`, `search`, `vendor`) |
-| `/api/invoices/upload` | `POST` | Multipart upload (`file`) returning `invoice_id`, `vendor`, `amount`, `status`, and `invoice` |
+| `/api/health` | `GET` | Service status, tenant context, active Gemini model, and Genkit flows |
+| `/api/ready` | `GET` | Storage readiness probe |
+| `/api/invoices` | `GET` | Tenant-scoped filterable invoice ledger (`status`, `riskLevel`, `search`, `vendor`) |
+| `/api/invoices/upload` | `POST` | Idempotent multipart upload (`Idempotency-Key`, `X-Tenant-Id`) |
 | `/api/invoices/sample` | `POST` | Generate & process a real sample PDF (`saas`, `hardware`, `anomaly`) |
 | `/api/invoices/:id` | `GET` | Retrieve invoice record and audit events |
 | `/api/invoices/:id/file` | `GET` | Stream uploaded/generated source PDF |
-| `/api/invoices/:id` | `PATCH` | Edit extracted fields and re-run deterministic audit |
+| `/api/invoices/:id` | `PATCH` | Edit extracted fields (mandatory `correctionReason`) and re-audit |
+| `/api/invoices/:id/reprocess` | `POST` | Re-run extraction/auditing while preserving lineage |
 | `/api/invoices/:id/approve` | `POST` | Approve invoice with optional reviewer note |
 | `/api/invoices/:id/reject` | `POST` | Reject invoice with optional reviewer note |
 | `/api/invoices/:id/ask` | `POST` | Ask Clearithm AI Copilot (stateful `previous_interaction_id`) |
-| `/api/invoices/export/csv` | `GET` | Download CSV ledger export |
+| `/api/invoices/export/csv` | `GET` | Download CSV ledger export with `X-Clearithm-Export-SHA256` checksum |
 | `/api/analytics` | `GET` | Pipeline KPIs, vendor spend, and category metrics |
 | `/api/audit-log` | `GET` | Immutable SHA-256 provenance and action log |
 

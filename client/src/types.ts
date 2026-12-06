@@ -20,6 +20,22 @@ export interface FieldProvenance {
   value: string | number;
   confidence: number;
   sourceSnippet: string;
+  rawValue?: string | number;
+  normalizedValue?: string | number;
+  extractor?: string;
+  modelVersion?: string;
+  promptVersion?: string;
+  page?: number;
+  validationStatus?: 'valid' | 'warning' | 'invalid' | 'corrected';
+  humanCorrectedAt?: string;
+}
+
+export interface ConfidenceBreakdown {
+  fieldMin: number;
+  document: number;
+  supplier: number;
+  rule: number;
+  model: number;
 }
 
 export interface InvoiceAnomaly {
@@ -56,6 +72,12 @@ export interface InvoiceRecord {
   lineItems: LineItem[];
   fieldProvenance: Record<string, FieldProvenance>;
   anomalies: InvoiceAnomaly[];
+  tenantId?: string;
+  documentKind?: 'invoice' | 'credit_note';
+  routingDecision?: string;
+  confidenceBreakdown?: ConfidenceBreakdown;
+  bankFingerprint?: string;
+  reprocessingCount?: number;
   reviewerNote?: string;
   reviewedBy?: string;
   reviewedAt?: string;

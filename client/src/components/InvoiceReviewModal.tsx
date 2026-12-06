@@ -78,6 +78,7 @@ export const InvoiceReviewModal: React.FC<InvoiceReviewModalProps> = ({
         subtotal: Number(subtotal) || 0,
         taxAmount: Number(taxAmount) || 0,
         totalAmount: Number(totalAmount) || 0,
+        correctionReason: note.trim() || 'Reviewer field correction in review modal',
       });
       onUpdated(res.invoice);
     } catch (err) {

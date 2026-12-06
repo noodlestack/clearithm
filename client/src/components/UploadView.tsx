@@ -5,7 +5,7 @@ import {
   Cpu,
   FileText,
   Loader2,
-  Sparkles,
+  FileCheck2,
   UploadCloud,
 } from 'lucide-react';
 import { api } from '../api';
@@ -63,8 +63,8 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-[#0d253d]">Ingest & Extract Invoice</h1>
-        <p className="text-xs text-[#64748d]">
+        <h1 className="text-xl font-semibold text-[#1f1b16]">Ingest & Extract Invoice</h1>
+        <p className="text-xs text-[#5e554a]">
           Upload any PDF, image, or text invoice — or generate a real PDF document to test the full
           pipeline end-to-end.
         </p>
@@ -82,10 +82,10 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
           setDragging(false);
           handleFile(e.dataTransfer.files[0]);
         }}
-        className={`rounded-2xl border-2 border-dashed p-10 text-center transition ${
+        className={`rounded-xl border-2 border-dashed p-10 text-center transition-colors duration-150 ${
           dragging
-            ? 'border-[#533afd] bg-indigo-50/50'
-            : 'border-[#cbd5e1] bg-white hover:border-[#533afd]/60'
+            ? 'border-[#166534] bg-[#efe9df]/50'
+            : 'border-[#1f1b16]/20 bg-white hover:border-[#166534]/60'
         }`}
       >
         <input
@@ -95,26 +95,26 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
           className="hidden"
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-[#533afd]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#efe9df] text-[#166534]">
           {busy ? <Loader2 className="h-6 w-6 animate-spin" /> : <UploadCloud className="h-6 w-6" />}
         </div>
-        <h2 className="mt-4 text-base font-semibold text-[#0d253d]">
+        <h2 className="mt-4 text-base font-semibold text-[#1f1b16]">
           Drop your invoice PDF here, or browse files
         </h2>
-        <p className="mt-1 text-xs text-[#64748d]">
+        <p className="mt-1 text-xs text-[#5e554a]">
           Supports PDF, PNG, JPEG, TXT, CSV up to 15 MB. Every upload is SHA-256 hashed for audit
           provenance.
         </p>
         <button
           disabled={busy}
           onClick={() => inputRef.current?.click()}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#533afd] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#4434d4] disabled:opacity-50"
+          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#166534] px-4 py-2 text-xs font-semibold text-white shadow-none transition-colors duration-150 hover:bg-[#14532d] disabled:opacity-50"
         >
           Select Document
         </button>
 
         {error && (
-          <div className="mx-auto mt-4 max-w-md rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-[#ea2261]">
+          <div className="mx-auto mt-4 max-w-md rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-[#b91c1c]">
             {error}
           </div>
         )}
@@ -122,9 +122,9 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
 
       {/* Live Stepper */}
       {busy && (
-        <div className="rounded-xl border border-indigo-200 bg-white p-5">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#533afd]">
-            <Sparkles className="h-4 w-4" />
+        <div className="rounded-xl border border-[#166534]/20 bg-white p-5">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#166534]">
+            <FileCheck2 className="h-4 w-4 stroke-[1.5]" />
             Running Clearithm Extraction & Audit Pipeline…
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -138,8 +138,8 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
                     done
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                       : current
-                        ? 'border-indigo-300 bg-indigo-50 text-[#533afd] font-medium'
-                        : 'border-[#e3e8ee] bg-[#f6f9fc] text-[#64748d]'
+                        ? 'border-[#166534]/30 bg-[#efe9df] text-[#166534] font-medium'
+                        : 'border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a]'
                   }`}
                 >
                   {done ? (
@@ -159,27 +159,27 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
 
       {/* One-Click Real Sample PDF Generators */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-[#0d253d]">
+        <h3 className="mb-3 text-sm font-semibold text-[#1f1b16]">
           Or Generate & Process a Live Sample PDF
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <button
             disabled={busy}
             onClick={() => void runWithStepper(() => api.generateSample('saas'))}
-            className="rounded-xl border border-[#e3e8ee] bg-white p-4 text-left transition hover:border-[#533afd] hover:shadow-xs disabled:opacity-50"
+            className="rounded-xl border border-[#1f1b16]/10 bg-white p-4 text-left transition-colors duration-150 hover:border-[#166534] hover:shadow-none disabled:opacity-50"
           >
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-[#533afd]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#efe9df] text-[#166534]">
                 <FileText className="h-4 w-4" />
               </span>
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
                 Clean · $1,112.40
               </span>
             </div>
-            <div className="mt-3 text-sm font-semibold text-[#0d253d]">
+            <div className="mt-3 text-sm font-semibold text-[#1f1b16]">
               Cloud & AI SaaS Invoice
             </div>
-            <p className="mt-1 text-xs text-[#64748d]">
+            <p className="mt-1 text-xs text-[#5e554a]">
               Generates a formatted Vertex Cloud Platform PDF routed to Finance Manager.
             </p>
           </button>
@@ -187,7 +187,7 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
           <button
             disabled={busy}
             onClick={() => void runWithStepper(() => api.generateSample('hardware'))}
-            className="rounded-xl border border-[#e3e8ee] bg-white p-4 text-left transition hover:border-[#533afd] hover:shadow-xs disabled:opacity-50"
+            className="rounded-xl border border-[#1f1b16]/10 bg-white p-4 text-left transition-colors duration-150 hover:border-[#166534] hover:shadow-none disabled:opacity-50"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
@@ -197,10 +197,10 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
                 VP Tier · $13,122.00
               </span>
             </div>
-            <div className="mt-3 text-sm font-semibold text-[#0d253d]">
+            <div className="mt-3 text-sm font-semibold text-[#1f1b16]">
               Enterprise Hardware PO
             </div>
-            <p className="mt-1 text-xs text-[#64748d]">
+            <p className="mt-1 text-xs text-[#5e554a]">
               Generates a high-value workstation order triggering the $10k VP Finance rule.
             </p>
           </button>
@@ -208,20 +208,20 @@ export const UploadView: React.FC<UploadViewProps> = ({ onProcessed }) => {
           <button
             disabled={busy}
             onClick={() => void runWithStepper(() => api.generateSample('anomaly'))}
-            className="rounded-xl border border-[#e3e8ee] bg-white p-4 text-left transition hover:border-[#ea2261] hover:shadow-xs disabled:opacity-50"
+            className="rounded-xl border border-[#1f1b16]/10 bg-white p-4 text-left transition-colors duration-150 hover:border-[#b91c1c] hover:shadow-none disabled:opacity-50"
           >
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-[#ea2261]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-[#b91c1c]">
                 <AlertOctagon className="h-4 w-4" />
               </span>
-              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-[#ea2261]">
+              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-[#b91c1c]">
                 Fraud & Math Trap
               </span>
             </div>
-            <div className="mt-3 text-sm font-semibold text-[#0d253d]">
+            <div className="mt-3 text-sm font-semibold text-[#1f1b16]">
               Audit Stress-Test PDF
             </div>
-            <p className="mt-1 text-xs text-[#64748d]">
+            <p className="mt-1 text-xs text-[#5e554a]">
               Includes a $310 math discrepancy + payment-override prompt injection to verify
               guardrails.
             </p>

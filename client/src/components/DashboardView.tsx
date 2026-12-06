@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  DollarSign,
-  FilePlus2,
-  ShieldCheck,
-} from 'lucide-react';
+import { FilePlus2 } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -57,118 +49,97 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner */}
-      <div className="stripe-mesh rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-xs">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-          <div>
-            <div className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-0.5 text-xs font-semibold text-[#533afd]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Automated AP Pipeline · Gemini 4 + Deterministic Math Guardrails
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0d253d]">
-              Accounts Payable Control Center
-            </h1>
-            <p className="mt-1 text-sm text-[#64748d]">
-              Real-time PDF extraction, line-item math verification, duplicate detection, and
-              policy-routed approvals.
-            </p>
-          </div>
-          <button
-            onClick={onGoUpload}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#533afd] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#4434d4]"
-          >
-            <FilePlus2 className="h-4 w-4" />
-            Process New Invoice
-          </button>
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[#1f1b16]/10 pb-5 md:flex-row md:items-center">
+        <div>
+          <h1 className="text-2xl font-medium tracking-tight text-[#1f1b16]">
+            Accounts payable
+          </h1>
+          <p className="mt-1 text-sm text-[#5e554a]">
+            PDF extraction, minor-unit math reconciliation, duplicate checks, and policy-routed approvals.
+          </p>
         </div>
+        <button
+          onClick={onGoUpload}
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#14532d]"
+        >
+          <FilePlus2 className="h-4 w-4 stroke-[1.5]" />
+          Process invoice
+        </button>
       </div>
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#64748d]">
-            <span>TOTAL PIPELINE VOLUME</span>
-            <DollarSign className="h-4 w-4 text-[#533afd]" />
-          </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-[#0d253d] tabular-nums">
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5">
+          <div className="text-xs font-medium text-[#7b7266]">Pipeline volume</div>
+          <div className="mt-2 text-[28px] leading-none font-medium tracking-tight text-[#1f1b16] tabular-nums">
             {formatMoney(summary.totalVolume)}
           </div>
-          <p className="mt-1 text-xs text-[#64748d] tabular-nums">
-            Across {summary.totalInvoices} ingested documents
+          <p className="mt-2 text-xs text-[#7b7266] tabular-nums">
+            {summary.totalInvoices} ingested documents
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#64748d]">
-            <span>AWAITING DECISION</span>
-            <Clock className="h-4 w-4 text-amber-600" />
-          </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-[#0d253d] tabular-nums">
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5">
+          <div className="text-xs font-medium text-[#7b7266]">Awaiting decision</div>
+          <div className="mt-2 text-[28px] leading-none font-medium tracking-tight text-[#1f1b16] tabular-nums">
             {summary.pendingCount}
           </div>
-          <p className="mt-1 text-xs text-[#64748d]">Invoices queued for finance review</p>
+          <p className="mt-2 text-xs text-[#7b7266]">Queued for finance review</p>
         </div>
 
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#64748d]">
-            <span>FLAGGED ANOMALIES</span>
-            <AlertTriangle className="h-4 w-4 text-[#ea2261]" />
-          </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-[#ea2261] tabular-nums">
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5">
+          <div className="text-xs font-medium text-[#7b7266]">Flagged anomalies</div>
+          <div className="mt-2 text-[28px] leading-none font-medium tracking-tight text-[#b91c1c] tabular-nums">
             {summary.flaggedCount}
           </div>
-          <p className="mt-1 text-xs text-[#64748d]">Math mismatches, duplicates, or alerts</p>
+          <p className="mt-2 text-xs text-[#7b7266]">Math, duplicate, or bank alerts</p>
         </div>
 
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#64748d]">
-            <span>EXTRACTION CONFIDENCE</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-          </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-[#0d253d] tabular-nums">
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5">
+          <div className="text-xs font-medium text-[#7b7266]">Average confidence</div>
+          <div className="mt-2 text-[28px] leading-none font-medium tracking-tight text-[#1f1b16] tabular-nums">
             {summary.avgConfidence}%
           </div>
-          <p className="mt-1 text-xs text-[#64748d] tabular-nums">
-            {summary.straightThroughRate}% straight-through clean rate
+          <p className="mt-2 text-xs text-[#7b7266] tabular-nums">
+            {summary.straightThroughRate}% clean rate
           </p>
         </div>
       </div>
 
       {/* Charts + Action Queue */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5 lg:col-span-5">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-sm font-semibold text-[#0d253d]">Spend by Vendor</h2>
-              <p className="text-xs text-[#64748d]">Top accounts payable concentration (USD)</p>
-            </div>
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5 lg:col-span-5">
+          <div className="mb-4">
+            <h2 className="text-sm font-medium text-[#1f1b16]">Spend by vendor</h2>
+            <p className="text-xs text-[#7b7266]">Top accounts payable concentration (USD)</p>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={vendorData} margin={{ top: 8, right: 8, left: -10, bottom: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e3e8ee" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(31,27,22,0.08)" vertical={false} />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: '#64748d' }}
+                  tick={{ fontSize: 11, fill: '#7b7266' }}
                   interval={0}
-                  angle={-15}
+                  angle={-12}
                   textAnchor="end"
                   height={48}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#64748d' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#7b7266' }} />
                 <Tooltip
                   formatter={(value: number) => [formatMoney(value), 'Spend']}
                   contentStyle={{
-                    borderRadius: '10px',
-                    border: '1px solid #e3e8ee',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(31,27,22,0.12)',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="total" radius={[6, 6, 0, 0]}>
+                <Bar dataKey="total" radius={[4, 4, 0, 0]}>
                   {vendorData.map((entry, idx) => (
                     <Cell
                       key={entry.name}
-                      fill={idx === 0 ? '#533afd' : idx === 1 ? '#665efd' : '#94a3b8'}
+                      fill={idx === 0 ? '#166534' : '#cfc8bc'}
                     />
                   ))}
                 </Bar>
@@ -177,39 +148,36 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e3e8ee] bg-white p-5 lg:col-span-7">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-sm font-semibold text-[#0d253d]">
-                Actionable Review Queue ({pendingQueue.length})
-              </h2>
-              <p className="text-xs text-[#64748d]">
-                Click any invoice to inspect source PDF, verify line-item math, or ask Gemini AI
-              </p>
-            </div>
+        <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-5 lg:col-span-7">
+          <div className="mb-4">
+            <h2 className="text-sm font-medium text-[#1f1b16] tabular-nums">
+              Review queue ({pendingQueue.length})
+            </h2>
+            <p className="text-xs text-[#7b7266]">
+              Select an invoice to inspect source PDF, verify minor-unit math, or query the audit copilot.
+            </p>
           </div>
           {pendingQueue.length === 0 ? (
-            <div className="flex h-52 flex-col items-center justify-center rounded-lg border border-dashed border-[#e3e8ee] bg-[#f6f9fc] text-center">
-              <CheckCircle2 className="h-7 w-7 text-emerald-600" />
-              <p className="mt-2 text-sm font-medium text-[#0d253d]">Inbox Zero!</p>
-              <p className="text-xs text-[#64748d]">
-                All pending invoices have been reviewed and dispositioned.
+            <div className="flex h-52 flex-col items-center justify-center rounded-lg border border-dashed border-[#1f1b16]/15 bg-[#f7f4ee] text-center">
+              <p className="text-sm font-medium text-[#1f1b16]">No pending invoices</p>
+              <p className="mt-1 text-xs text-[#7b7266]">
+                All queued invoices have been reviewed and dispositioned.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#e3e8ee]">
+            <div className="divide-y divide-[#1f1b16]/10">
               {pendingQueue.slice(0, 6).map((inv) => (
                 <button
                   key={inv.id}
                   onClick={() => onSelectInvoice(inv)}
-                  className="flex w-full items-center justify-between gap-3 py-3 text-left transition hover:bg-[#f6f9fc] px-2 rounded-lg"
+                  className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-3 text-left transition-colors duration-150 hover:bg-[#f7f4ee]"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#533afd]">
+                      <span className="font-mono text-xs font-medium text-[#166534]">
                         {inv.invoiceNumber}
                       </span>
-                      <span className="truncate text-sm font-medium text-[#0d253d]">
+                      <span className="truncate text-sm font-medium text-[#1f1b16]">
                         {inv.vendorName}
                       </span>
                     </div>
@@ -219,14 +187,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <TierBadge tier={inv.approvalTier} />
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex shrink-0 items-center gap-3">
                     <div className="text-right">
-                      <div className="text-sm font-semibold text-[#0d253d] tabular-nums">
+                      <div className="text-sm font-medium text-[#1f1b16] tabular-nums">
                         {formatMoney(inv.totalAmount, inv.currency)}
                       </div>
-                      <div className="text-xs text-[#64748d] tabular-nums">Due {inv.dueDate}</div>
+                      <div className="text-xs text-[#7b7266] tabular-nums">Due {inv.dueDate}</div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#64748d]" />
                   </div>
                 </button>
               ))}

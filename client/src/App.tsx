@@ -6,7 +6,6 @@ import {
   FilePlus2,
   History,
   LayoutDashboard,
-  ShieldCheck,
 } from 'lucide-react';
 import { api } from './api';
 import { AiStackView } from './components/AiStackView';
@@ -73,18 +72,18 @@ export function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f6f9fc] text-[#0d253d] lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#f7f4ee] text-[#1f1b16] lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-full shrink-0 border-b border-[#e3e8ee] bg-white lg:w-64 lg:border-r lg:border-b-0">
+      <aside className="w-full shrink-0 border-b border-[#1f1b16]/10 bg-[#fdfbf7] lg:w-64 lg:border-r lg:border-b-0">
         <div className="flex h-full flex-col justify-between p-4">
           <div>
             <div className="flex items-center gap-2.5 px-2 py-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#533afd] text-white shadow-xs">
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1f1b16]/15 bg-[#1f1b16] text-[#fdfbf7]">
+                <span className="font-mono text-xs font-medium">CL</span>
               </div>
               <div>
-                <div className="text-base font-bold tracking-tight text-[#0d253d]">Clearithm</div>
-                <div className="text-[11px] font-medium text-[#64748d]">Invoice Intelligence</div>
+                <div className="text-base font-semibold tracking-tight text-[#1f1b16]">Clearithm</div>
+                <div className="text-xs text-[#7b7266]">Accounts payable</div>
               </div>
             </div>
 
@@ -96,13 +95,13 @@ export function App() {
                   <button
                     key={item.id}
                     onClick={() => setTab(item.id)}
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                    className={`flex h-9 items-center gap-2.5 rounded-lg px-3 text-[13px] font-medium transition-colors duration-150 ${
                       active
-                        ? 'bg-indigo-50 text-[#533afd]'
-                        : 'text-[#64748d] hover:bg-[#f6f9fc] hover:text-[#0d253d]'
+                        ? 'bg-[#efe9df] text-[#166534]'
+                        : 'text-[#5e554a] hover:bg-[#f7f4ee] hover:text-[#1f1b16]'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-4 w-4 shrink-0 stroke-[1.5]" />
                     {item.label}
                   </button>
                 );
@@ -112,31 +111,31 @@ export function App() {
 
           <button
             onClick={() => setTab('ai-stack')}
-            className="mt-4 hidden rounded-xl border border-[#e3e8ee] bg-[#f6f9fc] p-3 text-left transition hover:border-[#533afd] lg:block"
+            className="mt-4 hidden rounded-xl border border-[#1f1b16]/10 bg-[#f7f4ee] p-3 text-left transition-colors duration-150 hover:border-[#166534]/50 lg:block"
           >
-            <div className="flex items-center justify-between text-[11px] font-semibold text-[#0d253d]">
-              <span>Extraction Engine</span>
+            <div className="flex items-center justify-between text-xs font-medium text-[#1f1b16]">
+              <span>Extraction engine</span>
               <span
-                className={`h-2 w-2 rounded-full ${
-                  health?.geminiConfigured ? 'bg-emerald-500' : 'bg-amber-500'
+                className={`h-1.5 w-1.5 rounded-full ${
+                  health?.geminiConfigured ? 'bg-[#15803d]' : 'bg-[#b45309]'
                 }`}
               />
             </div>
-            <div className="mt-1 font-mono text-[11px] text-[#64748d]">
+            <div className="mt-1 font-mono text-xs text-[#7b7266]">
               {health?.geminiConfigured
-                ? `${health.geminiModel} (Live)`
-                : 'Local Deterministic Mode'}
+                ? `${health.geminiModel} (live)`
+                : 'Deterministic local mode'}
             </div>
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-5 md:p-8">
+      <main className="flex-1 p-6 md:p-8">
         <div className="mx-auto max-w-6xl">
           {loading ? (
-            <div className="rounded-xl border border-[#e3e8ee] bg-white p-10 text-center text-sm text-[#64748d]">
-              Loading Clearithm workspace…
+            <div className="rounded-xl border border-[#1f1b16]/10 bg-white p-10 text-center text-sm text-[#5e554a]">
+              Loading Clearithm workspace
             </div>
           ) : (
             <>
